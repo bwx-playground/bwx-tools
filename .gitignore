@@ -1,0 +1,4 @@
+# macOS Finder metadata - never useful to commit, appears in any directory.
+.DS_Store
+
+.claude/
