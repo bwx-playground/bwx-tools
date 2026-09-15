@@ -33,6 +33,11 @@
 #   ssh_tunnel deploy@bastion-dev 5432 10.0.4.20                         # postgres on another internal host
 #   ssh_tunnel deploy@bastion-dev 3306 my-db.internal ~/.ssh/id_bastion  # + a specific SSH key
 #   SSH_TUNNEL_LOCAL_PORT=3308 ssh_tunnel deploy@bastion-uat 3306        # keep dev + uat tunnels side by side
+#   SSH_TUNNEL_LOCAL_PORT=63306 ssh_tunnel deploy@bastion-dev 53306 127.0.0.1 ~/.ssh/id_bastion
+#                                                                         # custom local port + a specific SSH key --
+#                                                                         # remote_host must be given explicitly (even
+#                                                                         # as its default 127.0.0.1) to reach the
+#                                                                         # ssh_key_path slot after it
 #   ssh_tunnel --status                                                  # check the tunnel on SSH_TUNNEL_LOCAL_PORT
 #   ssh_tunnel --status 3308                                             # check the tunnel on a specific local port
 #   ssh_tunnel --stop                                                    # close the tunnel on SSH_TUNNEL_LOCAL_PORT
@@ -73,6 +78,10 @@ Examples:
   ssh_tunnel deploy@bastion-dev 5432 10.0.4.20
   ssh_tunnel deploy@bastion-dev 3306 my-db.internal ~/.ssh/id_bastion
   SSH_TUNNEL_LOCAL_PORT=3308 ssh_tunnel deploy@bastion-uat 3306
+  SSH_TUNNEL_LOCAL_PORT=63306 ssh_tunnel deploy@bastion-dev 53306 127.0.0.1 ~/.ssh/id_bastion
+      # custom local port + a specific SSH key -- remote_host must be given
+      # explicitly (even as its default 127.0.0.1) to reach the ssh_key_path
+      # slot after it
   ssh_tunnel --status
   ssh_tunnel --status 3308
   ssh_tunnel --stop
