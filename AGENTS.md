@@ -19,7 +19,8 @@ also not in examples and docs. Use `app.example` and `192.0.2.10`.
 
 ## Conventions
 
-- One folder per tool, with its own `README.md` for usage and needs. Add a new tool to the table in the root `README.md`.
+- One folder per tool, with its own `README.md` for usage and needs. Add a new tool to the table in the root `README.md`
+  and to the list in `install.sh`.
 - No shared `lib/`. Each tool uses the language that fits it. Change this only if three or more tools repeat the same code.
 - Shell scripts start with `#!/usr/bin/env bash`, pass `shellcheck`, and work with the bash 3.2 of macOS.
 - A tool that changes or deletes something shows it and asks first, and says how to go back.

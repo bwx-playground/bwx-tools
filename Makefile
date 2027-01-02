@@ -6,4 +6,4 @@ test:
 	@for t in */test.sh; do echo "== $$t"; "./$$t" || exit 1; done
 
 lint:
-	shellcheck */*.sh
+	shellcheck *.sh */*.sh
