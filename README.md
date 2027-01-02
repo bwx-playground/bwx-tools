@@ -19,6 +19,9 @@ git clone https://github.com/bwx-playground/bwx-tools.git
 **Without cloning: install.** This downloads the tool to `~/.local/share/bwx-tools` and adds one alias to your `~/.zshrc`. It
 shows both and asks first. Run it again to update.
 
+All its aliases stay together below the header `##--------------------------//bwx-tools`. It changes only lines that end with
+`# bwx-tools: <tool>`, never your own, and keeps the earlier file as `~/.local/share/bwx-tools/zshrc.previous`.
+
 ```sh
 bash <(curl -fsSL https://raw.githubusercontent.com/bwx-playground/bwx-tools/main/install.sh) hosts-editor
 ```
