@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+HEADER = "##--------------------------//bwx-tools"
 TOOLS = sorted(path.parent.name for path in ROOT.glob("*/README.md"))
 
 
@@ -30,8 +31,8 @@ class InstallTest(unittest.TestCase):
             result = self.run_install("hosts-editor")
             self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.tool.read_text(), (ROOT / "hosts-editor/hosts.sh").read_text())
-        first, alias = self.rc.read_text().splitlines()
-        self.assertEqual(first, "export A=1")
+        *before, alias = self.rc.read_text().splitlines()
+        self.assertEqual(before, ["export A=1", "", HEADER])
         self.assertTrue(alias.startswith("alias hosts='bash "), alias)
 
     def test_every_tool_works_through_its_alias(self):
@@ -61,6 +62,36 @@ class InstallTest(unittest.TestCase):
         self.assertFalse(self.tool.parent.exists())
         self.assertNotIn("alias hosts=", self.rc.read_text())
         self.assertIn("alias ssh_tunnel=", self.rc.read_text())
+
+    def test_all_aliases_stay_together_under_the_header(self):
+        # The header is in the middle, with a line of the person below it, and an old alias is at another place.
+        self.rc.write_text(f"alias old='x' # bwx-tools: hosts-editor\nexport A=1\n{HEADER}\nalias mine='y'\nexport B=2\n")
+        self.run_install("ssh-tunnel-resources")
+        self.run_install("hosts-editor")
+        lines = self.rc.read_text().splitlines()
+        self.assertEqual([line.split("=")[0] for line in lines],
+                         ["export A", HEADER, "alias hosts", "alias ssh_tunnel", "alias mine", "export B"])
+        before = self.rc.read_text()
+        self.run_install("ssh-tunnel-resources")
+        self.assertEqual(self.rc.read_text(), before)
+        self.run_install("--remove", "hosts-editor", "ssh-tunnel-resources")
+        self.assertEqual(self.rc.read_text(), f"export A=1\n{HEADER}\nalias mine='y'\nexport B=2\n")
+
+    def test_the_header_goes_with_the_last_alias(self):
+        self.run_install("hosts-editor")
+        self.run_install("--remove", "hosts-editor")
+        self.assertEqual(self.rc.read_text(), "export A=1\n\n")
+
+    def test_a_linked_file_stays_a_link_and_the_copy_is_private(self):
+        target = self.home / "dotfiles-zshrc"
+        self.rc.rename(target)
+        self.rc.symlink_to(target)
+        self.run_install("hosts-editor")
+        self.assertTrue(self.rc.is_symlink())
+        self.assertIn("alias hosts=", target.read_text())
+        copy = self.home / ".local/share/bwx-tools/zshrc.previous"
+        self.assertEqual(copy.read_text(), "export A=1")
+        self.assertEqual(copy.stat().st_mode & 0o077, 0)
 
     def test_a_bad_download_replaces_nothing(self):
         self.run_install("hosts-editor")
