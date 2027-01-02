@@ -1,4 +1,17 @@
-# macOS Finder metadata - never useful to commit, appears in any directory.
+# macOS Finder metadata
 .DS_Store
 
-.claude/
+# Personal AI settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Credentials
+*.env
+.env.*
+!.env.example
+*.pem
+*.key
+.kube/
+kubeconfig
+
+__pycache__/
