@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # ssh_tunnel: open a persistent SSH tunnel to any TCP resource reachable
 # through a bastion/jump host -- a database (MySQL, Postgres, ...), Redis,
 # an internal API, whatever. The tunnel stays open in the background so you
